@@ -1,3 +1,4 @@
+# Deprecated: use `blazium-cli deploy steam upload` instead of this workflow.
 name: Deploy Blazium Game to Steam.
 
 on:

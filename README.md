@@ -30,23 +30,13 @@ deploy-docker:
         docker-token: ${{ secrets.DOCKER_TOKEN }}
 ```
 
-- Itchio Deploy:
+- Itchio Deploy (deprecated reusable workflow): use `blazium-cli deploy itch push` instead of `deploy-itchio.yml`.
 
-```yml
-deploy-itchio:
-    uses: blazium-engine/deploy-blazium-game/.github/workflows/deploy-itchio.yml@master
-    strategy:
-        fail-fast: false
-        max-parallel: 1
-        matrix:
-            artifact-name: ["Linux x86_64", "Linux x86_32", "Web", "macOS", "Windows Desktop x86_64", "Windows Desktop x86_32", "Windows Desktop arm64"]
-    with:
-        artifact-name: ${{ matrix.artifact-name }}
-        itchio-game: itch-game-name
-        itchio-username: itch-username
-    secrets:
-        butler-credentials: ${{ secrets.BUTLER_CREDENTIALS }}
+```text
+blazium-cli deploy itch push ./build --target user/game:windows
 ```
+
+Credentials: `BLAZIUM_BUTLER_API_KEY` or `blazium-cli deploy itch login`. Do not download broth butler.
 
 - Android Deploy:
 
@@ -94,21 +84,10 @@ deploy-macos:
         keychain-password: ${{ secrets.KEYCHAIN_PASSWORD }}
 ```
 
-- Steam Deploy:
+- Steam Deploy (deprecated reusable workflow): use `blazium-cli deploy steam upload` instead of `deploy-steam.yml`. Do not use steamguard-cli or `get_totp.js`.
 
-```yml
-deploy-steam:
-    uses: blazium-engine/deploy-blazium-game/.github/workflows/deploy-steam.yml@master
-    with:
-        game-version: 1.0
-        steam-win64-depot-id: 123456
-        steam-win32-depot-id: 123457
-        steam-linux64-depot-id: 123458
-        steam-linux32-depot-id: 123459
-        steam-mac-depot-id: 123460
-        steam-app-id: 123455
-    secrets:
-        steam-username: ${{ secrets.STEAM_USERNAME }}
-        steam-password: ${{ secrets.STEAM_PASSWORD }}
-        steam-shared-secret: ${{ secrets.STEAM_SHARED_SECRET }}
+```text
+blazium-cli deploy steam upload
 ```
+
+Credentials: `BLAZIUM_STEAM_USERNAME`, `BLAZIUM_STEAM_PASSWORD`, `BLAZIUM_STEAM_SHARED_SECRET` (or `blazium-deploy.yml`).

@@ -1,5 +1,7 @@
 # Deploy Blazium Game Action
 
+> **Deprecated (Steam and itch.io only).** Use [blazium-cli](https://github.com/blazium-games/blazium-cli) `deploy steam` / `deploy itch` instead of `deploy-steam.yml` and `deploy-itchio.yml`. Docker / Play / iOS / macOS workflows in this repo are unchanged.
+
 Reusable Action that deploys a Blazium game. This action deploys a game already built using [blazium-engine/export-blazium-game](https://github.com/blazium-engine/export-blazium-game). The resulting build needs to be uploaded as an artifact.
 
 This action can deploy to:

@@ -2,7 +2,7 @@
 
 > **Deprecated (Steam and itch.io only).** Use [blazium-cli](https://github.com/blazium-games/blazium-cli) `deploy steam` / `deploy itch` instead of `deploy-steam.yml` and `deploy-itchio.yml`. Docker / Play / iOS / macOS workflows in this repo are unchanged.
 
-Reusable Action that deploys a Blazium game. This action deploys a game already built using [blazium-engine/export-blazium-game](https://github.com/blazium-engine/export-blazium-game). The resulting build needs to be uploaded as an artifact.
+Reusable Action that deploys a Blazium game. This action deploys a game already built using [blazium-games/export-blazium-game](https://github.com/blazium-games/export-blazium-game). The resulting build needs to be uploaded as an artifact.
 
 This action can deploy to:
 - Docker Registry
@@ -12,7 +12,7 @@ This action can deploy to:
 - macOS App Store
 - Steam
 
-For instructions on how to generate the secrets, go to the [blazium-engine/export-blazium-game](https://github.com/blazium-engine/export-blazium-game) repo.
+For instructions on how to generate the secrets, go to the [blazium-games/export-blazium-game](https://github.com/blazium-games/export-blazium-game) repo.
 
 ## Usage
 
@@ -20,7 +20,7 @@ For instructions on how to generate the secrets, go to the [blazium-engine/expor
 
 ```yml
 deploy-docker:
-    uses: blazium-engine/deploy-blazium-game/.github/workflows/deploy-docker.yml@master
+    uses: blazium-games/deploy-blazium-game/.github/workflows/deploy-docker.yml@master
     with:
         artifact-name: Web
         docker-registry: registry.digitalocean.com
@@ -42,7 +42,7 @@ Credentials: `BLAZIUM_BUTLER_API_KEY` or `blazium-cli deploy itch login`. Do not
 
 ```yml
 deploy-android:
-    uses: blazium-engine/deploy-blazium-game/.github/workflows/deploy-android.yml@master
+    uses: blazium-games/deploy-blazium-game/.github/workflows/deploy-android.yml@master
     with:
         artifact-name: Android
         android-package: com.example.game
@@ -55,7 +55,7 @@ deploy-android:
 
 ```yml
 deploy-ios:
-    uses: blazium-engine/deploy-blazium-game/.github/workflows/deploy-ios.yml@master
+    uses: blazium-games/deploy-blazium-game/.github/workflows/deploy-ios.yml@master
     with:
         artifact-name: iOS-apple-store
         game-name: GameName
@@ -68,7 +68,7 @@ deploy-ios:
 
 ```yml
 deploy-macos:
-    uses: blazium-engine/deploy-blazium-game/.github/workflows/deploy-macos.yml@master
+    uses: blazium-games/deploy-blazium-game/.github/workflows/deploy-macos.yml@master
     with:
         artifact-name: macOS
         game-name: GameName

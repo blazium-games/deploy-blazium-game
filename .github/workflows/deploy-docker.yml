@@ -51,10 +51,10 @@ jobs:
           username: ${{ env.DOCKER_USERNAME }}
           password: ${{ env.DOCKER_TOKEN }}
 
-      - name: Clone blazium-engine/docker-webbuild-template
+      - name: Clone blazium-games/docker-webbuild-template
         uses: actions/checkout@v4
         with:
-          repository: blazium-engine/docker-webbuild-template
+          repository: blazium-games/docker-webbuild-template
           path: docker-webbuild-template
       
       - name: 📥 Download Build Artifact
